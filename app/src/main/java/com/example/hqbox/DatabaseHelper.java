@@ -2,6 +2,7 @@ package com.example.hqbox;
 
 import android.content.ContentValues;
 import android.content.Context;
+import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
@@ -44,6 +45,14 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
             long resultado = db.insert(TABLE_NAME, null, contentValues);
             return resultado != -1; // Retorna true se deu certo
+
         }
+    public Cursor obterTodasLeituras() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_NAME + " ORDER BY id DESC", null);
     }
+    }
+
+
+
 
